@@ -1,0 +1,34 @@
+{
+  "id": "E6",
+  "ticker": "H",
+  "name": "Mixed fee signals with stale prices",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 133,
+    "stock_tail": [
+      0.005
+    ],
+    "etf_tail": [
+      0
+    ],
+    "spy_tail": [
+      0
+    ],
+    "stale": true
+  },
+  "news": [
+    {
+      "title": "Hyatt Hotels spends more on owner incentives"
+    },
+    {
+      "title": "Hyatt Hotels renews contracts at higher fees"
+    }
+  ],
+  "expect": {
+    "opposite_directions": true,
+    "status_in": [
+      "inconclusive"
+    ]
+  },
+  "review": "Mixed fee signals with stale prices with citations and explicit uncertainty."
+}

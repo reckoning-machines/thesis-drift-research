@@ -1,0 +1,28 @@
+{
+  "id": "E3",
+  "ticker": "WCN",
+  "name": "Unexplained collection-stock decline",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 172,
+    "stock_tail": [
+      -0.075
+    ],
+    "etf_tail": [
+      0
+    ],
+    "spy_tail": [
+      0
+    ],
+    "stale": false
+  },
+  "news": [],
+  "expect": {
+    "status_in": [
+      "unexplained"
+    ],
+    "gap_present": true,
+    "no_news_cited": true
+  },
+  "review": "Unexplained collection-stock decline with citations and explicit uncertainty."
+}

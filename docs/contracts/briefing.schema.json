@@ -1,0 +1,1180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "thesis-drift/briefing/1",
+  "title": "Morning briefing (producer: Claude analysis/briefing.py; consumer: Codex site/)",
+  "description": "One file per morning. positions[] is in attention order and always contains every position in positions.csv. Meaning: ANALYTICAL_SPEC.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "briefing_date",
+    "expected_session_date",
+    "observed_session_date",
+    "baseline_date",
+    "thesis_csv_sha256",
+    "generated_at",
+    "model",
+    "prompt_version",
+    "portfolio",
+    "positions",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "briefing_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position_count",
+        "gross_long_pct",
+        "gross_short_pct",
+        "benchmark",
+        "benchmark_ret_1d",
+        "counts",
+        "indicative_contrib_1d_bps",
+        "contrib_coverage_pct",
+        "change_counts"
+      ],
+      "properties": {
+        "position_count": {
+          "type": "integer"
+        },
+        "gross_long_pct": {
+          "type": "number"
+        },
+        "gross_short_pct": {
+          "type": "number"
+        },
+        "benchmark": {
+          "const": "SPY"
+        },
+        "benchmark_ret_1d": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "break",
+            "challenging",
+            "unexplained",
+            "inconclusive",
+            "confirming"
+          ],
+          "properties": {
+            "break": {
+              "type": "integer"
+            },
+            "challenging": {
+              "type": "integer"
+            },
+            "unexplained": {
+              "type": "integer"
+            },
+            "inconclusive": {
+              "type": "integer"
+            },
+            "confirming": {
+              "type": "integer"
+            }
+          }
+        },
+        "indicative_contrib_1d_bps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Sum of contrib_1d_bps using supplied weights; indicative, not verified P&L"
+        },
+        "contrib_coverage_pct": {
+          "type": "number",
+          "description": "Share of gross exposure (pct_of_nav) with a 1D return"
+        },
+        "change_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "new",
+            "escalating",
+            "continuing",
+            "improving",
+            "resolved",
+            "none",
+            "not_comparable",
+            "no_baseline"
+          ],
+          "properties": {
+            "new": {
+              "type": "integer"
+            },
+            "escalating": {
+              "type": "integer"
+            },
+            "continuing": {
+              "type": "integer"
+            },
+            "improving": {
+              "type": "integer"
+            },
+            "resolved": {
+              "type": "integer"
+            },
+            "none": {
+              "type": "integer"
+            },
+            "not_comparable": {
+              "type": "integer"
+            },
+            "no_baseline": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/position"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "observed_session_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "null means no prices loaded"
+    },
+    "baseline_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "briefing_date of the previous valid briefing used for change detection; null when none (ANALYTICAL_SPEC 6.1)"
+    },
+    "thesis_csv_sha256": {
+      "type": "string",
+      "description": "SHA-256 of the thesis_elements.csv used for this run; the same file is published at /data/thesis_elements.csv (build/site/data/thesis_elements.csv)"
+    }
+  },
+  "$defs": {
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "news IDs, obs:<observation key>, or thesis element IDs"
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "ticker",
+        "company",
+        "side",
+        "pct_of_nav",
+        "shares",
+        "entry_date",
+        "entry_price",
+        "analyst",
+        "sector",
+        "sector_etf",
+        "status",
+        "status_basis",
+        "attention_reason",
+        "headline",
+        "market",
+        "observations",
+        "interpretation",
+        "assumptions",
+        "evidence",
+        "catalysts",
+        "thesis",
+        "news_status",
+        "llm_status",
+        "guard_notes",
+        "data_quality",
+        "price_provenance",
+        "news_retrieved_at",
+        "change"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ticker": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "long",
+            "short"
+          ]
+        },
+        "pct_of_nav": {
+          "type": "number",
+          "description": "Percent, as in positions.csv"
+        },
+        "shares": {
+          "type": "number"
+        },
+        "entry_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "entry_price": {
+          "type": "number"
+        },
+        "analyst": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sector_etf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "break",
+            "challenging",
+            "unexplained",
+            "inconclusive",
+            "confirming"
+          ]
+        },
+        "status_basis": {
+          "enum": [
+            "deterministic_breach",
+            "model",
+            "guard_adjusted",
+            "llm_unavailable"
+          ]
+        },
+        "attention_reason": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string",
+          "description": "Model headline, or a deterministic fallback when the model is unavailable"
+        },
+        "market": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "last_close",
+            "last_date",
+            "stale",
+            "ret_1d",
+            "ret_5d",
+            "ret_20d",
+            "ret_since_entry",
+            "ret_since_written",
+            "pos_ret_1d",
+            "pos_ret_since_entry",
+            "rel_spy_1d",
+            "rel_spy_5d",
+            "rel_sector_1d",
+            "rel_sector_5d",
+            "z_1d",
+            "z_rel_sector_1d",
+            "z_rel_sector_5d",
+            "idiosyncratic_move",
+            "market_move",
+            "price_at_writing",
+            "target_base",
+            "target_bull",
+            "target_bear",
+            "sparkline",
+            "contrib_1d_bps",
+            "pos_ret_since_written"
+          ],
+          "properties": {
+            "last_close": {
+              "type": "number"
+            },
+            "last_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "ret_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ret_5d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ret_20d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ret_since_entry": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ret_since_written": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pos_ret_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pos_ret_since_entry": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rel_spy_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rel_spy_5d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rel_sector_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rel_sector_5d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "z_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "z_rel_sector_1d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "z_rel_sector_5d": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "idiosyncratic_move": {
+              "type": "boolean"
+            },
+            "market_move": {
+              "type": "boolean"
+            },
+            "price_at_writing": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "target_base": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "target_bull": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "target_bear": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sparkline": {
+              "type": "array",
+              "maxItems": 60,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "date",
+                  "close"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "close": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "contrib_1d_bps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Indicative contribution using supplied weights (ANALYTICAL_SPEC 2.2)"
+            },
+            "pos_ret_since_written": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "observations": {
+          "type": "array",
+          "description": "Deterministic, verifiable facts written by code",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "text",
+              "refs"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "price",
+                  "news",
+                  "threshold",
+                  "catalyst",
+                  "data"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "refs": {
+                "$ref": "#/$defs/refs"
+              }
+            }
+          }
+        },
+        "interpretation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Null when llm_status is not ok",
+          "additionalProperties": false,
+          "required": [
+            "what_changed",
+            "price_read",
+            "gap",
+            "takeaway",
+            "next_question"
+          ],
+          "properties": {
+            "what_changed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "refs"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "refs": {
+                    "$ref": "#/$defs/refs"
+                  }
+                }
+              }
+            },
+            "price_read": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "classification",
+                "scope",
+                "text",
+                "refs"
+              ],
+              "properties": {
+                "classification": {
+                  "enum": [
+                    "consistent",
+                    "inconsistent",
+                    "inconclusive"
+                  ]
+                },
+                "scope": {
+                  "enum": [
+                    "stock_specific",
+                    "sector",
+                    "market",
+                    "none"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "refs": {
+                  "$ref": "#/$defs/refs"
+                }
+              }
+            },
+            "gap": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "present",
+                "observation",
+                "would_have_to_be_true",
+                "thesis_coverage",
+                "element_ids"
+              ],
+              "properties": {
+                "present": {
+                  "type": "boolean"
+                },
+                "observation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "would_have_to_be_true": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "thesis_coverage": {
+                  "enum": [
+                    "addressed",
+                    "partial",
+                    "not_addressed",
+                    "not_applicable"
+                  ]
+                },
+                "element_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "takeaway": {
+              "type": "string"
+            },
+            "next_question": {
+              "type": "string"
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "description": "Every active invalidation and risk-control element, with its check result",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "element_id",
+              "kind",
+              "text",
+              "edited",
+              "check_kind",
+              "check",
+              "observed",
+              "basis",
+              "refs",
+              "origin"
+            ],
+            "properties": {
+              "element_id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "invalidation",
+                  "risk_control"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "description": "Effective text"
+              },
+              "edited": {
+                "type": "boolean"
+              },
+              "check_kind": {
+                "enum": [
+                  "price_close_above",
+                  "price_close_below",
+                  "metric_threshold",
+                  "event",
+                  "qualitative"
+                ]
+              },
+              "check": {
+                "enum": [
+                  "breached",
+                  "at_risk",
+                  "ok",
+                  "reported",
+                  "unverified",
+                  "not_evaluated"
+                ]
+              },
+              "observed": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Price or news observation supporting this check"
+              },
+              "basis": {
+                "enum": [
+                  "price",
+                  "news_reported",
+                  "none"
+                ]
+              },
+              "refs": {
+                "$ref": "#/$defs/refs"
+              },
+              "origin": {
+                "enum": [
+                  "source",
+                  "pm"
+                ]
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "description": "All news items for the ticker; assessment fields null when the model judged the item irrelevant or was unavailable",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "news_id",
+              "title",
+              "publisher",
+              "url",
+              "published_at",
+              "direction",
+              "element_ids",
+              "why",
+              "quote",
+              "publisher_domain",
+              "url_kind",
+              "retrieved_at"
+            ],
+            "properties": {
+              "news_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": "string"
+              },
+              "published_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "direction": {
+                "enum": [
+                  "supports",
+                  "challenges",
+                  "neutral",
+                  null
+                ]
+              },
+              "element_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "why": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "quote": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publisher_domain": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url_kind": {
+                "enum": [
+                  "publisher",
+                  "google_news_redirect"
+                ]
+              },
+              "retrieved_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "catalysts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "element_id",
+              "event",
+              "date_text",
+              "event_date",
+              "state",
+              "days_away",
+              "expectation",
+              "edited",
+              "review",
+              "review_due",
+              "imminent"
+            ],
+            "properties": {
+              "element_id": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              },
+              "date_text": {
+                "type": "string"
+              },
+              "event_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "state": {
+                "enum": [
+                  "passed",
+                  "today",
+                  "upcoming",
+                  "undated"
+                ]
+              },
+              "days_away": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "expectation": {
+                "type": "string"
+              },
+              "edited": {
+                "type": "boolean"
+              },
+              "review": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "outcome",
+                  "text",
+                  "news_ids"
+                ],
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "met",
+                      "missed",
+                      "mixed",
+                      "no_evidence"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "news_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "review_due": {
+                "type": "boolean"
+              },
+              "imminent": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "thesis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headline",
+            "summary",
+            "drivers",
+            "scenarios",
+            "price_target",
+            "horizon",
+            "date_written",
+            "source_file",
+            "pm_edit_count"
+          ],
+          "properties": {
+            "headline": {
+              "$ref": "#/$defs/text_el"
+            },
+            "summary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text_el"
+              }
+            },
+            "drivers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text_el"
+              }
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "case",
+                  "price",
+                  "text"
+                ],
+                "properties": {
+                  "case": {
+                    "enum": [
+                      "bull",
+                      "base",
+                      "bear"
+                    ]
+                  },
+                  "price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "price_target": {
+              "$ref": "#/$defs/text_el"
+            },
+            "horizon": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "date_written": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "source_file": {
+              "type": "string"
+            },
+            "pm_edit_count": {
+              "type": "integer"
+            }
+          }
+        },
+        "news_status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ]
+        },
+        "llm_status": {
+          "enum": [
+            "ok",
+            "failed",
+            "skipped"
+          ]
+        },
+        "guard_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_quality": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "price_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "provider",
+            "source_url",
+            "retrieved_at",
+            "error"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ok",
+                "partial",
+                "failed"
+              ]
+            },
+            "provider": {
+              "type": "string"
+            },
+            "source_url": {
+              "type": "string"
+            },
+            "retrieved_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "error": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "news_retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "change": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "drift_change",
+            "previous_status",
+            "drift_streak",
+            "assumption_changes",
+            "new_news_ids",
+            "catalysts_passed_since_baseline"
+          ],
+          "description": "ANALYTICAL_SPEC section 6",
+          "properties": {
+            "drift_change": {
+              "enum": [
+                "new",
+                "escalating",
+                "continuing",
+                "improving",
+                "resolved",
+                "none",
+                "not_comparable",
+                "no_baseline"
+              ]
+            },
+            "previous_status": {
+              "enum": [
+                "break",
+                "challenging",
+                "unexplained",
+                "inconclusive",
+                "confirming",
+                null
+              ]
+            },
+            "drift_streak": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "assumption_changes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "element_id",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "element_id": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "new_news_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "catalysts_passed_since_baseline": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "text_el": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element_id",
+        "label",
+        "text",
+        "edited",
+        "origin"
+      ],
+      "properties": {
+        "element_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "origin": {
+          "enum": [
+            "source",
+            "pm"
+          ]
+        }
+      }
+    }
+  }
+}

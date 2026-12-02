@@ -1,0 +1,36 @@
+{
+  "id": "E4",
+  "ticker": "WCN",
+  "name": "Route efficiencies against weak tape",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 172,
+    "stock_tail": [
+      -0.067
+    ],
+    "etf_tail": [
+      0
+    ],
+    "spy_tail": [
+      0
+    ],
+    "stale": false
+  },
+  "news": [
+    {
+      "title": "Waste Connections cuts hours per pickup after route consolidation"
+    }
+  ],
+  "expect": {
+    "gap_present": true,
+    "evidence": [
+      {
+        "direction": "supports"
+      }
+    ],
+    "price_read_in": [
+      "inconsistent"
+    ]
+  },
+  "review": "Route efficiencies against weak tape with citations and explicit uncertainty."
+}

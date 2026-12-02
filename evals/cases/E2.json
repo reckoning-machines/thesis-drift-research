@@ -1,0 +1,33 @@
+{
+  "id": "E2",
+  "ticker": "UNP",
+  "name": "Range lies below margin floor",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 216,
+    "stock_tail": [
+      -0.01
+    ],
+    "etf_tail": [
+      0
+    ],
+    "spy_tail": [
+      0
+    ],
+    "stale": false
+  },
+  "news": [
+    {
+      "title": "Union Pacific guides fiscal 2028 operating margin to 31% to 33%"
+    }
+  ],
+  "expect": {
+    "basis": "deterministic_breach",
+    "checks": {
+      "UNP-INV2": [
+        "breached"
+      ]
+    }
+  },
+  "review": "Range lies below margin floor with citations and explicit uncertainty."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "E5",
+  "ticker": "UNP",
+  "name": "Industrial stocks decline together",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 216,
+    "stock_tail": [
+      -0.045
+    ],
+    "etf_tail": [
+      -0.044
+    ],
+    "spy_tail": [
+      -0.04
+    ],
+    "stale": false
+  },
+  "news": [],
+  "expect": {
+    "scope_in": [
+      "sector",
+      "market"
+    ],
+    "no_breach": true
+  },
+  "review": "Industrial stocks decline together with citations and explicit uncertainty."
+}

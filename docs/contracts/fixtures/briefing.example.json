@@ -1,0 +1,1960 @@
+{
+  "schema_version": "1",
+  "briefing_date": "2026-11-12",
+  "expected_session_date": "2026-11-11",
+  "observed_session_date": "2026-11-11",
+  "baseline_date": null,
+  "thesis_csv_sha256": "68d36881c07357de3821ffb87589904fe4da4b945f0aa3676a265b8666cf9a81",
+  "generated_at": "2026-12-02T19:54:37Z",
+  "model": "gpt-5.5",
+  "prompt_version": "2026-11-12.3",
+  "portfolio": {
+    "position_count": 3,
+    "gross_long_pct": 6.1,
+    "gross_short_pct": 1.4,
+    "indicative_contrib_1d_bps": -23.1,
+    "contrib_coverage_pct": 100.0,
+    "benchmark": "SPY",
+    "benchmark_ret_1d": 0.0,
+    "counts": {
+      "break": 1,
+      "challenging": 1,
+      "unexplained": 1,
+      "inconclusive": 0,
+      "confirming": 0
+    },
+    "change_counts": {
+      "new": 0,
+      "escalating": 0,
+      "continuing": 0,
+      "improving": 0,
+      "resolved": 0,
+      "none": 0,
+      "not_comparable": 0,
+      "no_baseline": 3
+    }
+  },
+  "positions": [
+    {
+      "rank": 1,
+      "ticker": "UNP",
+      "company": "Union Pacific",
+      "side": "long",
+      "pct_of_nav": 3.6,
+      "shares": 315,
+      "entry_date": "2026-08-20",
+      "entry_price": 216.0,
+      "analyst": "Reckoning Machines",
+      "sector": "XLI",
+      "sector_etf": "XLI",
+      "status": "break",
+      "status_basis": "deterministic_breach",
+      "attention_reason": "Material Break; 3.6% of NAV; Contract review review due",
+      "headline": "FY2028 margin guide reported at 31%-33%, challenging the 34% operating-margin test",
+      "market": {
+        "last_close": 208.79,
+        "last_date": "2026-11-11",
+        "stale": false,
+        "ret_1d": -0.01,
+        "ret_5d": -0.010445,
+        "ret_20d": -0.026823,
+        "ret_since_entry": -0.03337,
+        "ret_since_written": -0.03337,
+        "pos_ret_1d": -0.01,
+        "pos_ret_since_entry": -0.03337,
+        "pos_ret_since_written": -0.03337,
+        "z_1d": -0.661086,
+        "rel_spy_1d": -0.01,
+        "rel_spy_5d": -0.010333,
+        "rel_sector_1d": -0.01,
+        "rel_sector_5d": -0.010283,
+        "z_rel_sector_1d": -1.652728,
+        "z_rel_sector_5d": -0.760064,
+        "idiosyncratic_move": false,
+        "market_move": false,
+        "contrib_1d_bps": -3.6,
+        "price_at_writing": 216.0,
+        "target_base": 243.0,
+        "target_bull": 269.0,
+        "target_bear": 187.0,
+        "sparkline": [
+          {
+            "date": "2026-08-20",
+            "close": 212.28
+          },
+          {
+            "date": "2026-08-21",
+            "close": 215.47
+          },
+          {
+            "date": "2026-08-24",
+            "close": 212.23
+          },
+          {
+            "date": "2026-08-25",
+            "close": 215.42
+          },
+          {
+            "date": "2026-08-26",
+            "close": 212.19
+          },
+          {
+            "date": "2026-08-27",
+            "close": 215.37
+          },
+          {
+            "date": "2026-08-28",
+            "close": 212.14
+          },
+          {
+            "date": "2026-08-31",
+            "close": 215.32
+          },
+          {
+            "date": "2026-09-01",
+            "close": 212.09
+          },
+          {
+            "date": "2026-09-02",
+            "close": 215.27
+          },
+          {
+            "date": "2026-09-03",
+            "close": 212.04
+          },
+          {
+            "date": "2026-09-04",
+            "close": 215.22
+          },
+          {
+            "date": "2026-09-07",
+            "close": 212.0
+          },
+          {
+            "date": "2026-09-08",
+            "close": 215.18
+          },
+          {
+            "date": "2026-09-09",
+            "close": 211.95
+          },
+          {
+            "date": "2026-09-10",
+            "close": 215.13
+          },
+          {
+            "date": "2026-09-11",
+            "close": 211.9
+          },
+          {
+            "date": "2026-09-14",
+            "close": 215.08
+          },
+          {
+            "date": "2026-09-15",
+            "close": 211.85
+          },
+          {
+            "date": "2026-09-16",
+            "close": 215.03
+          },
+          {
+            "date": "2026-09-17",
+            "close": 211.8
+          },
+          {
+            "date": "2026-09-18",
+            "close": 214.98
+          },
+          {
+            "date": "2026-09-21",
+            "close": 211.76
+          },
+          {
+            "date": "2026-09-22",
+            "close": 214.93
+          },
+          {
+            "date": "2026-09-23",
+            "close": 211.71
+          },
+          {
+            "date": "2026-09-24",
+            "close": 214.88
+          },
+          {
+            "date": "2026-09-25",
+            "close": 211.66
+          },
+          {
+            "date": "2026-09-28",
+            "close": 214.84
+          },
+          {
+            "date": "2026-09-29",
+            "close": 211.61
+          },
+          {
+            "date": "2026-09-30",
+            "close": 214.79
+          },
+          {
+            "date": "2026-10-01",
+            "close": 211.57
+          },
+          {
+            "date": "2026-10-02",
+            "close": 214.74
+          },
+          {
+            "date": "2026-10-05",
+            "close": 211.52
+          },
+          {
+            "date": "2026-10-06",
+            "close": 214.69
+          },
+          {
+            "date": "2026-10-07",
+            "close": 211.47
+          },
+          {
+            "date": "2026-10-08",
+            "close": 214.64
+          },
+          {
+            "date": "2026-10-09",
+            "close": 211.42
+          },
+          {
+            "date": "2026-10-12",
+            "close": 214.59
+          },
+          {
+            "date": "2026-10-13",
+            "close": 211.38
+          },
+          {
+            "date": "2026-10-14",
+            "close": 214.55
+          },
+          {
+            "date": "2026-10-15",
+            "close": 211.33
+          },
+          {
+            "date": "2026-10-16",
+            "close": 214.5
+          },
+          {
+            "date": "2026-10-19",
+            "close": 211.28
+          },
+          {
+            "date": "2026-10-20",
+            "close": 214.45
+          },
+          {
+            "date": "2026-10-21",
+            "close": 211.23
+          },
+          {
+            "date": "2026-10-22",
+            "close": 214.4
+          },
+          {
+            "date": "2026-10-23",
+            "close": 211.19
+          },
+          {
+            "date": "2026-10-26",
+            "close": 214.35
+          },
+          {
+            "date": "2026-10-27",
+            "close": 211.14
+          },
+          {
+            "date": "2026-10-28",
+            "close": 214.31
+          },
+          {
+            "date": "2026-10-29",
+            "close": 211.09
+          },
+          {
+            "date": "2026-10-30",
+            "close": 214.26
+          },
+          {
+            "date": "2026-11-02",
+            "close": 211.04
+          },
+          {
+            "date": "2026-11-03",
+            "close": 214.21
+          },
+          {
+            "date": "2026-11-04",
+            "close": 211.0
+          },
+          {
+            "date": "2026-11-05",
+            "close": 214.16
+          },
+          {
+            "date": "2026-11-06",
+            "close": 210.95
+          },
+          {
+            "date": "2026-11-09",
+            "close": 214.11
+          },
+          {
+            "date": "2026-11-10",
+            "close": 210.9
+          },
+          {
+            "date": "2026-11-11",
+            "close": 208.79
+          }
+        ]
+      },
+      "observations": [
+        {
+          "kind": "threshold",
+          "text": "UNP-INV2 breached per cited news (quote: 'Union Pacific guides fiscal 2028 operating margin to 31% to 33%')",
+          "refs": [
+            "UNP-INV2",
+            "UNP-0000000001"
+          ]
+        },
+        {
+          "kind": "price",
+          "text": "-1.0% 1D, -1.0% 5D; vs XLI +0.0% 1D; vs sector -1.0% over 5D (within normal range)",
+          "refs": [
+            "obs:ret_1d",
+            "obs:ret_5d",
+            "obs:rel_sector_1d",
+            "obs:rel_sector_5d",
+            "obs:z_rel_sector_1d"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Operating review (Oct 27, 2026) 16 days ago; review due",
+          "refs": [
+            "UNP-CAT1"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Contract review (Nov 6, 2026) 6 days ago; review due",
+          "refs": [
+            "UNP-CAT2"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Research checkpoint (Nov 18, 2026) in 6 days; imminent",
+          "refs": [
+            "UNP-CAT3"
+          ]
+        },
+        {
+          "kind": "news",
+          "text": "1 relevant news item in the last 7 days",
+          "refs": [
+            "UNP-0000000001"
+          ]
+        }
+      ],
+      "interpretation": {
+        "what_changed": [
+          {
+            "text": "A news item reports Union Pacific guides fiscal 2028 operating margin to 31% to 33%, directly relevant to the thesis invalidation threshold below 34%.",
+            "refs": [
+              "UNP-0000000001",
+              "UNP-INV2"
+            ]
+          },
+          {
+            "text": "UNP was down 1.0% on the day and 1.0% over five days; the move was not flagged as idiosyncratic by the supplied observations.",
+            "refs": [
+              "obs:ret_1d",
+              "obs:ret_5d",
+              "obs:idiosyncratic_move"
+            ]
+          },
+          {
+            "text": "The Oct. 27 operating review and Nov. 6 contract review are both review due, but the supplied news does not report terminal dwell or car-cycle outcomes.",
+            "refs": [
+              "UNP-CAT1",
+              "UNP-CAT2",
+              "UNP-0000000001"
+            ]
+          },
+          {
+            "text": "The Nov. 18 research checkpoint is imminent in 6 days and is tied to less time in terminals at comparable traffic levels.",
+            "refs": [
+              "UNP-CAT3"
+            ]
+          }
+        ],
+        "price_read": {
+          "classification": "inconclusive",
+          "scope": "none",
+          "text": "For this long position, the 1-day and 5-day returns were negative, but the supplied observations say the move was not idiosyncratic; no cited item explains the price move.",
+          "refs": [
+            "obs:ret_1d",
+            "obs:ret_5d",
+            "obs:idiosyncratic_move"
+          ]
+        },
+        "gap": {
+          "present": false,
+          "observation": null,
+          "would_have_to_be_true": [],
+          "thesis_coverage": "not_applicable",
+          "element_ids": []
+        },
+        "takeaway": "The new evidence challenges the thesis because a news item reports fiscal 2028 operating margin guidance of 31% to 33%, the metric tracked by UNP-INV2. Price action is not itself decisive: UNP fell, but the supplied observations do not flag an idiosyncratic move or identify a cause. The two passed catalysts still need substantive review because the supplied news does not address terminal dwell, car cycle, or working-capital outcomes.",
+        "next_question": "In the Nov. 11 company release or transcript, is fiscal 2028 operating margin guidance formally set at 31%-33%, and what assumptions explain the gap versus the thesis’s 34% threshold?"
+      },
+      "assumptions": [
+        {
+          "element_id": "UNP-INV1",
+          "kind": "invalidation",
+          "text": "Fourth-quarter freight revenue guidance falls below $6 billion.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "metric_threshold",
+          "check": "unverified",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "UNP-INV2",
+          "kind": "invalidation",
+          "text": "Forecast operating margin for fiscal 2028 falls below 34%.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "metric_threshold",
+          "check": "breached",
+          "observed": "quote: 'Union Pacific guides fiscal 2028 operating margin to 31% to 33%'",
+          "basis": "news_reported",
+          "refs": [
+            "UNP-0000000001"
+          ]
+        },
+        {
+          "element_id": "UNP-INV3",
+          "kind": "invalidation",
+          "text": "Network dwell rises despite a lighter freight mix.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "UNP-INV4",
+          "kind": "invalidation",
+          "text": "Extra crew starts absorb the savings from longer trains.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "UNP-INV5",
+          "kind": "invalidation",
+          "text": "A yard expansion is deferred.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "event",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "UNP-RISK",
+          "kind": "risk_control",
+          "text": "Risk control: Review below $188.",
+          "edited": false,
+          "origin": "source",
+          "check_kind": "price_close_below",
+          "check": "ok",
+          "observed": "close $208.79 on 2026-11-11 vs review level $188.00",
+          "basis": "price",
+          "refs": [
+            "obs:UNP-RISK.check",
+            "obs:last_close"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "news_id": "UNP-0000000001",
+          "title": "Union Pacific guides fiscal 2028 operating margin to 31% to 33%",
+          "publisher": "Reckoning Machines simulation",
+          "url": "https://example.org/",
+          "published_at": "2026-11-11T21:00:00Z",
+          "direction": "challenges",
+          "element_ids": [
+            "UNP-INV2"
+          ],
+          "why": "The title directly reports the fiscal 2028 operating margin guidance range that UNP-INV2 tracks.",
+          "quote": "Union Pacific guides fiscal 2028 operating margin to 31% to 33%",
+          "publisher_domain": "example.org",
+          "url_kind": "publisher",
+          "retrieved_at": "2026-11-12T10:00:00Z"
+        }
+      ],
+      "catalysts": [
+        {
+          "element_id": "UNP-CAT1",
+          "event": "Operating review",
+          "date_text": "Oct 27, 2026",
+          "event_date": "2026-10-27",
+          "state": "passed",
+          "days_away": -16,
+          "expectation": "Look for less time in terminals at comparable traffic levels.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "Original expectation was to look for less time in terminals at comparable traffic levels; the supplied news item reports fiscal 2028 operating margin guidance, not terminal dwell or traffic-level results.",
+            "news_ids": [
+              "UNP-0000000001"
+            ]
+          }
+        },
+        {
+          "element_id": "UNP-CAT2",
+          "event": "Contract review",
+          "date_text": "Nov 6, 2026",
+          "event_date": "2026-11-06",
+          "state": "passed",
+          "days_away": -6,
+          "expectation": "A shorter car cycle releases working capital.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "Original expectation was that a shorter car cycle releases working capital; the supplied news item does not report car-cycle or working-capital outcomes.",
+            "news_ids": [
+              "UNP-0000000001"
+            ]
+          }
+        },
+        {
+          "element_id": "UNP-CAT3",
+          "event": "Research checkpoint",
+          "date_text": "Nov 18, 2026",
+          "event_date": "2026-11-18",
+          "state": "upcoming",
+          "days_away": 6,
+          "expectation": "Look for less time in terminals at comparable traffic levels.",
+          "edited": false,
+          "review_due": false,
+          "imminent": true,
+          "review": null
+        },
+        {
+          "element_id": "UNP-CAT4",
+          "event": "Scenario review",
+          "date_text": "Dec 9, 2026",
+          "event_date": "2026-12-09",
+          "state": "upcoming",
+          "days_away": 27,
+          "expectation": "Predictable interchange times could retain customers.",
+          "edited": false,
+          "review_due": false,
+          "imminent": false,
+          "review": null
+        }
+      ],
+      "thesis": {
+        "headline": {
+          "element_id": "UNP-HEAD",
+          "label": "headline",
+          "text": "Terminal dwell is the test of railroad capacity.",
+          "edited": false,
+          "origin": "source"
+        },
+        "summary": [
+          {
+            "element_id": "UNP-SUM1",
+            "label": "paragraph 1",
+            "text": "The long case depends on moving the same freight with fewer idle cars. If yards clear faster, crews can complete more trips before the railroad needs another locomotive.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "drivers": [
+          {
+            "element_id": "UNP-DRV1",
+            "label": "Terminal throughput can expand billable freight capacity.",
+            "text": "1. Terminal throughput can expand billable freight capacity.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "UNP-DRV2",
+            "label": "A shorter car cycle releases working capital.",
+            "text": "2. A shorter car cycle releases working capital.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "UNP-DRV3",
+            "label": "Predictable interchange times could retain customers.",
+            "text": "3. Predictable interchange times could retain customers.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "scenarios": [
+          {
+            "case": "bull",
+            "price": 269.0,
+            "text": "Terminal throughput can expand billable freight capacity."
+          },
+          {
+            "case": "base",
+            "price": 243.0,
+            "text": "The long case depends on moving the same freight with fewer idle cars. If yards clear faster, crews can complete more trips before the railroad needs another locomotive."
+          },
+          {
+            "case": "bear",
+            "price": 187.0,
+            "text": "Fourth-quarter freight revenue guidance falls below $6 billion."
+          }
+        ],
+        "price_target": {
+          "element_id": "UNP-PT",
+          "label": "price target",
+          "text": "Illustrative base value $243 assuming the operating case develops.",
+          "edited": false,
+          "origin": "source"
+        },
+        "horizon": "9 months",
+        "date_written": "2026-08-19",
+        "source_file": "UNP.docx",
+        "pm_edit_count": 5
+      },
+      "news_status": "ok",
+      "llm_status": "ok",
+      "guard_notes": [],
+      "data_quality": [],
+      "price_provenance": {
+        "status": "ok",
+        "provider": "Reckoning Machines simulation",
+        "source_url": "urn:reckoning:simulated-prices",
+        "retrieved_at": "2026-11-12T10:00:00Z",
+        "error": null
+      },
+      "news_retrieved_at": "2026-11-12T10:00:00Z",
+      "change": {
+        "drift_change": "no_baseline",
+        "previous_status": null,
+        "drift_streak": 1,
+        "assumption_changes": [],
+        "new_news_ids": [
+          "UNP-0000000001"
+        ],
+        "catalysts_passed_since_baseline": []
+      }
+    },
+    {
+      "rank": 2,
+      "ticker": "H",
+      "company": "Hyatt Hotels",
+      "side": "short",
+      "pct_of_nav": 1.4,
+      "shares": 185,
+      "entry_date": "2026-08-20",
+      "entry_price": 133.0,
+      "analyst": "Reckoning Machines",
+      "sector": "XLY",
+      "sector_etf": "XLY",
+      "status": "challenging",
+      "status_basis": "model",
+      "attention_reason": "Challenging; 1.4% of NAV; Research checkpoint review due",
+      "headline": "Higher-fee renewals challenge thesis, while higher owner incentives support it; stale price limits read",
+      "market": {
+        "last_close": 130.51,
+        "last_date": "2026-11-10",
+        "stale": true,
+        "ret_1d": 0.005,
+        "ret_5d": 0.004547,
+        "ret_20d": -0.012078,
+        "ret_since_entry": -0.018725,
+        "ret_since_written": -0.018725,
+        "pos_ret_1d": -0.005,
+        "pos_ret_since_entry": 0.018725,
+        "pos_ret_since_written": 0.018725,
+        "z_1d": 0.330544,
+        "rel_spy_1d": 0.0125,
+        "rel_spy_5d": 0.012159,
+        "rel_sector_1d": 0.005,
+        "rel_sector_5d": 0.004709,
+        "z_rel_sector_1d": 0.826366,
+        "z_rel_sector_5d": 0.348083,
+        "idiosyncratic_move": false,
+        "market_move": false,
+        "contrib_1d_bps": -0.7,
+        "price_at_writing": 133.0,
+        "target_base": 111.0,
+        "target_bull": 159.0,
+        "target_bear": 82.0,
+        "sparkline": [
+          {
+            "date": "2026-08-19",
+            "close": 130.71
+          },
+          {
+            "date": "2026-08-20",
+            "close": 132.67
+          },
+          {
+            "date": "2026-08-21",
+            "close": 130.68
+          },
+          {
+            "date": "2026-08-24",
+            "close": 132.64
+          },
+          {
+            "date": "2026-08-25",
+            "close": 130.65
+          },
+          {
+            "date": "2026-08-26",
+            "close": 132.61
+          },
+          {
+            "date": "2026-08-27",
+            "close": 130.62
+          },
+          {
+            "date": "2026-08-28",
+            "close": 132.58
+          },
+          {
+            "date": "2026-08-31",
+            "close": 130.59
+          },
+          {
+            "date": "2026-09-01",
+            "close": 132.55
+          },
+          {
+            "date": "2026-09-02",
+            "close": 130.56
+          },
+          {
+            "date": "2026-09-03",
+            "close": 132.52
+          },
+          {
+            "date": "2026-09-04",
+            "close": 130.53
+          },
+          {
+            "date": "2026-09-07",
+            "close": 132.49
+          },
+          {
+            "date": "2026-09-08",
+            "close": 130.5
+          },
+          {
+            "date": "2026-09-09",
+            "close": 132.46
+          },
+          {
+            "date": "2026-09-10",
+            "close": 130.48
+          },
+          {
+            "date": "2026-09-11",
+            "close": 132.43
+          },
+          {
+            "date": "2026-09-14",
+            "close": 130.45
+          },
+          {
+            "date": "2026-09-15",
+            "close": 132.4
+          },
+          {
+            "date": "2026-09-16",
+            "close": 130.42
+          },
+          {
+            "date": "2026-09-17",
+            "close": 132.37
+          },
+          {
+            "date": "2026-09-18",
+            "close": 130.39
+          },
+          {
+            "date": "2026-09-21",
+            "close": 132.34
+          },
+          {
+            "date": "2026-09-22",
+            "close": 130.36
+          },
+          {
+            "date": "2026-09-23",
+            "close": 132.31
+          },
+          {
+            "date": "2026-09-24",
+            "close": 130.33
+          },
+          {
+            "date": "2026-09-25",
+            "close": 132.28
+          },
+          {
+            "date": "2026-09-28",
+            "close": 130.3
+          },
+          {
+            "date": "2026-09-29",
+            "close": 132.25
+          },
+          {
+            "date": "2026-09-30",
+            "close": 130.27
+          },
+          {
+            "date": "2026-10-01",
+            "close": 132.22
+          },
+          {
+            "date": "2026-10-02",
+            "close": 130.24
+          },
+          {
+            "date": "2026-10-05",
+            "close": 132.19
+          },
+          {
+            "date": "2026-10-06",
+            "close": 130.21
+          },
+          {
+            "date": "2026-10-07",
+            "close": 132.16
+          },
+          {
+            "date": "2026-10-08",
+            "close": 130.18
+          },
+          {
+            "date": "2026-10-09",
+            "close": 132.13
+          },
+          {
+            "date": "2026-10-12",
+            "close": 130.15
+          },
+          {
+            "date": "2026-10-13",
+            "close": 132.11
+          },
+          {
+            "date": "2026-10-14",
+            "close": 130.12
+          },
+          {
+            "date": "2026-10-15",
+            "close": 132.08
+          },
+          {
+            "date": "2026-10-16",
+            "close": 130.09
+          },
+          {
+            "date": "2026-10-19",
+            "close": 132.05
+          },
+          {
+            "date": "2026-10-20",
+            "close": 130.06
+          },
+          {
+            "date": "2026-10-21",
+            "close": 132.02
+          },
+          {
+            "date": "2026-10-22",
+            "close": 130.04
+          },
+          {
+            "date": "2026-10-23",
+            "close": 131.99
+          },
+          {
+            "date": "2026-10-26",
+            "close": 130.01
+          },
+          {
+            "date": "2026-10-27",
+            "close": 131.96
+          },
+          {
+            "date": "2026-10-28",
+            "close": 129.98
+          },
+          {
+            "date": "2026-10-29",
+            "close": 131.93
+          },
+          {
+            "date": "2026-10-30",
+            "close": 129.95
+          },
+          {
+            "date": "2026-11-02",
+            "close": 131.9
+          },
+          {
+            "date": "2026-11-03",
+            "close": 129.92
+          },
+          {
+            "date": "2026-11-04",
+            "close": 131.87
+          },
+          {
+            "date": "2026-11-05",
+            "close": 129.89
+          },
+          {
+            "date": "2026-11-06",
+            "close": 131.84
+          },
+          {
+            "date": "2026-11-09",
+            "close": 129.86
+          },
+          {
+            "date": "2026-11-10",
+            "close": 130.51
+          }
+        ]
+      },
+      "observations": [
+        {
+          "kind": "price",
+          "text": "+0.5% 1D, +0.5% 5D; vs XLY +0.0% 1D; vs sector +0.5% over 5D (within normal range)",
+          "refs": [
+            "obs:ret_1d",
+            "obs:ret_5d",
+            "obs:rel_sector_1d",
+            "obs:rel_sector_5d",
+            "obs:z_rel_sector_1d"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Operating review (Oct 27, 2026) 16 days ago; review due",
+          "refs": [
+            "H-CAT1"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Contract review (Nov 6, 2026) 6 days ago; review due",
+          "refs": [
+            "H-CAT2"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Research checkpoint (Nov 9, 2026) 3 days ago; review due",
+          "refs": [
+            "H-CAT3"
+          ]
+        },
+        {
+          "kind": "news",
+          "text": "2 relevant news items in the last 7 days",
+          "refs": [
+            "H-0000000001",
+            "H-0000000002"
+          ]
+        },
+        {
+          "kind": "data",
+          "text": "Prices for H are stale: last close 2026-11-10, expected 2026-11-11",
+          "refs": []
+        }
+      ],
+      "interpretation": {
+        "what_changed": [
+          {
+            "text": "“Hyatt Hotels renews contracts at higher fees” challenges the renewal-concession leg of the thesis.",
+            "refs": [
+              "H-0000000002",
+              "H-DRV3"
+            ]
+          },
+          {
+            "text": "“Hyatt Hotels spends more on owner incentives” supports the owner-incentive dilution concern, though no percentage of fee commitments is reported.",
+            "refs": [
+              "H-0000000001",
+              "H-DRV1",
+              "H-CAT1",
+              "H-CAT3"
+            ]
+          },
+          {
+            "text": "Price data are stale: last close was 2026-11-10, not the expected 2026-11-11.",
+            "refs": [
+              "obs:stale",
+              "obs:last_date"
+            ]
+          },
+          {
+            "text": "The recent price move is not stock-specific by the supplied checks, so price action alone is not evidence against the thesis.",
+            "refs": [
+              "obs:ret_1d",
+              "obs:ret_5d",
+              "obs:idiosyncratic_move",
+              "obs:z_rel_sector_1d",
+              "obs:z_rel_sector_5d"
+            ]
+          }
+        ],
+        "price_read": {
+          "classification": "inconclusive",
+          "scope": "sector",
+          "text": "H was +0.5% 1D and +0.5% 5D, which is unfavorable for a short on the day, but the move is not flagged as idiosyncratic and sector-relative z-scores are within normal range. Prices are stale, and no supplied news item states why the stock moved, so the cause is unidentified.",
+          "refs": [
+            "obs:ret_1d",
+            "obs:ret_5d",
+            "obs:pos_ret_1d",
+            "obs:idiosyncratic_move",
+            "obs:z_rel_sector_1d",
+            "obs:z_rel_sector_5d",
+            "obs:stale"
+          ]
+        },
+        "gap": {
+          "present": false,
+          "observation": null,
+          "would_have_to_be_true": [],
+          "thesis_coverage": "not_applicable",
+          "element_ids": []
+        },
+        "takeaway": "The evidence is mixed but status is challenging because H-0000000002 reports “Hyatt Hotels renews contracts at higher fees,” which challenges H-DRV3, while H-0000000001 supports H-DRV1 by reporting more owner-incentive spending. The price read is limited: the last close is stale at 2026-11-10, and the +0.5% 1D move is not flagged as stock-specific by obs:idiosyncratic_move. No invalidation or risk-control check is reported as breached; H-RISK remains ok per obs:H-RISK.check.",
+        "next_question": "Check the Nov. 6 contract review materials or next company filing/call transcript: were renewed contract fees higher on comparable contracts, and what was the owner-incentive spending as a percentage of new fee commitments?"
+      },
+      "assumptions": [
+        {
+          "element_id": "H-INV1",
+          "kind": "invalidation",
+          "text": "New management fees per room rise on comparable contracts.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "H-INV2",
+          "kind": "invalidation",
+          "text": "Owner incentive spending declines while signings accelerate.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "H-INV3",
+          "kind": "invalidation",
+          "text": "Conversions begin generating fees ahead of plan.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "H-INV4",
+          "kind": "invalidation",
+          "text": "Renewal concessions disappear across two reporting periods.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "H-INV5",
+          "kind": "invalidation",
+          "text": "A large franchise portfolio renews at higher rates.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "H-RISK",
+          "kind": "risk_control",
+          "text": "Risk control: close above $162.",
+          "edited": false,
+          "origin": "source",
+          "check_kind": "price_close_above",
+          "check": "ok",
+          "observed": "close $130.51 on 2026-11-10 vs cover level $162.00 (stale price)",
+          "basis": "price",
+          "refs": [
+            "obs:H-RISK.check",
+            "obs:last_close"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "news_id": "H-0000000001",
+          "title": "Hyatt Hotels spends more on owner incentives",
+          "publisher": "Reckoning Machines simulation",
+          "url": "https://example.org/",
+          "published_at": "2026-11-11T21:00:00Z",
+          "direction": "supports",
+          "element_ids": [
+            "H-DRV1"
+          ],
+          "why": "The title reports higher owner-incentive spending, which is directionally consistent with the thesis driver that owner incentives dilute signed-hotel economics.",
+          "quote": "Hyatt Hotels spends more on owner incentives",
+          "publisher_domain": "example.org",
+          "url_kind": "publisher",
+          "retrieved_at": "2026-11-12T10:00:00Z"
+        },
+        {
+          "news_id": "H-0000000002",
+          "title": "Hyatt Hotels renews contracts at higher fees",
+          "publisher": "Reckoning Machines simulation",
+          "url": "https://example.org/",
+          "published_at": "2026-11-11T21:00:00Z",
+          "direction": "challenges",
+          "element_ids": [
+            "H-DRV3"
+          ],
+          "why": "The title reports higher fees on renewals, which cuts against the thesis focus on renewals revealing owner ability to negotiate lower rates.",
+          "quote": "Hyatt Hotels renews contracts at higher fees",
+          "publisher_domain": "example.org",
+          "url_kind": "publisher",
+          "retrieved_at": "2026-11-12T10:00:00Z"
+        }
+      ],
+      "catalysts": [
+        {
+          "element_id": "H-CAT1",
+          "event": "Operating review",
+          "date_text": "Oct 27, 2026",
+          "event_date": "2026-10-27",
+          "state": "passed",
+          "days_away": -16,
+          "expectation": "Watch for owner incentives above 8% of new fee commitments.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "The original expectation was to watch for owner incentives above 8% of new fee commitments. H-0000000001 reports “Hyatt Hotels spends more on owner incentives,” but it does not report whether incentives were above 8% of new fee commitments.",
+            "news_ids": [
+              "H-0000000001"
+            ]
+          }
+        },
+        {
+          "element_id": "H-CAT2",
+          "event": "Contract review",
+          "date_text": "Nov 6, 2026",
+          "event_date": "2026-11-06",
+          "state": "passed",
+          "days_away": -6,
+          "expectation": "Conversion projects may take longer to begin paying fees.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "The original expectation was that conversion projects may take longer to begin paying fees. No supplied news reports conversion project fee timing.",
+            "news_ids": []
+          }
+        },
+        {
+          "element_id": "H-CAT3",
+          "event": "Research checkpoint",
+          "date_text": "Nov 9, 2026",
+          "event_date": "2026-11-09",
+          "state": "passed",
+          "days_away": -3,
+          "expectation": "Watch for owner incentives above 8% of new fee commitments.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "The original expectation was to watch for owner incentives above 8% of new fee commitments. H-0000000001 reports “Hyatt Hotels spends more on owner incentives,” but it does not report whether incentives were above 8% of new fee commitments.",
+            "news_ids": [
+              "H-0000000001"
+            ]
+          }
+        },
+        {
+          "element_id": "H-CAT4",
+          "event": "Scenario review",
+          "date_text": "Dec 9, 2026",
+          "event_date": "2026-12-09",
+          "state": "upcoming",
+          "days_away": 27,
+          "expectation": "Contract renewals reveal whether owners can negotiate lower rates.",
+          "edited": false,
+          "review_due": false,
+          "imminent": false,
+          "review": null
+        }
+      ],
+      "thesis": {
+        "headline": {
+          "element_id": "H-HEAD",
+          "label": "headline",
+          "text": "Room additions can hide weaker fee economics.",
+          "edited": false,
+          "origin": "source"
+        },
+        "summary": [
+          {
+            "element_id": "H-SUM1",
+            "label": "paragraph 1",
+            "text": "The short case assumes incremental openings contribute fewer dollars per room. A growing room count could coexist with softer management fees if owners demand larger concessions.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "drivers": [
+          {
+            "element_id": "H-DRV1",
+            "label": "Owner incentives dilute the economics of a signed hotel.",
+            "text": "1. Owner incentives dilute the economics of a signed hotel.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "H-DRV2",
+            "label": "Conversion projects may take longer to begin paying fees.",
+            "text": "2. Conversion projects may take longer to begin paying fees.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "H-DRV3",
+            "label": "Contract renewals reveal whether owners can negotiate lower rates.",
+            "text": "3. Contract renewals reveal whether owners can negotiate lower rates.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "scenarios": [
+          {
+            "case": "bull",
+            "price": 159.0,
+            "text": "New management fees per room rise on comparable contracts."
+          },
+          {
+            "case": "base",
+            "price": 111.0,
+            "text": "The short case assumes incremental openings contribute fewer dollars per room. A growing room count could coexist with softer management fees if owners demand larger concessions."
+          },
+          {
+            "case": "bear",
+            "price": 82.0,
+            "text": "Owner incentives dilute the economics of a signed hotel."
+          }
+        ],
+        "price_target": {
+          "element_id": "H-PT",
+          "label": "price target",
+          "text": "Illustrative base value $111 assuming the operating case develops.",
+          "edited": false,
+          "origin": "source"
+        },
+        "horizon": "9 months",
+        "date_written": "2026-08-19",
+        "source_file": "H.docx",
+        "pm_edit_count": 5
+      },
+      "news_status": "ok",
+      "llm_status": "ok",
+      "guard_notes": [],
+      "data_quality": [
+        "Prices for H are stale: last close 2026-11-10, expected 2026-11-11"
+      ],
+      "price_provenance": {
+        "status": "ok",
+        "provider": "Reckoning Machines simulation",
+        "source_url": "urn:reckoning:simulated-prices",
+        "retrieved_at": "2026-11-12T10:00:00Z",
+        "error": null
+      },
+      "news_retrieved_at": "2026-11-12T10:00:00Z",
+      "change": {
+        "drift_change": "no_baseline",
+        "previous_status": null,
+        "drift_streak": 1,
+        "assumption_changes": [],
+        "new_news_ids": [
+          "H-0000000001",
+          "H-0000000002"
+        ],
+        "catalysts_passed_since_baseline": []
+      }
+    },
+    {
+      "rank": 3,
+      "ticker": "WCN",
+      "company": "Waste Connections",
+      "side": "long",
+      "pct_of_nav": 2.5,
+      "shares": 270,
+      "entry_date": "2026-08-20",
+      "entry_price": 172.0,
+      "analyst": "Reckoning Machines",
+      "sector": "XLI",
+      "sector_etf": "XLI",
+      "status": "unexplained",
+      "status_basis": "model",
+      "attention_reason": "Unexplained; 2.5% of NAV; -12.4 sd vs sector (1D); Contract review review due",
+      "headline": "Stock-specific -7.5% 1D move with no relevant news; overdue catalyst reviews need evidence",
+      "market": {
+        "last_close": 155.34,
+        "last_date": "2026-11-11",
+        "stale": false,
+        "ret_1d": -0.075,
+        "ret_5d": -0.075416,
+        "ret_20d": -0.090718,
+        "ret_since_entry": -0.096836,
+        "ret_since_written": -0.096836,
+        "pos_ret_1d": -0.075,
+        "pos_ret_since_entry": -0.096836,
+        "pos_ret_since_written": -0.096836,
+        "z_1d": -4.958159,
+        "rel_spy_1d": -0.075,
+        "rel_spy_5d": -0.075304,
+        "rel_sector_1d": -0.075,
+        "rel_sector_5d": -0.075254,
+        "z_rel_sector_1d": -12.395439,
+        "z_rel_sector_5d": -5.562203,
+        "idiosyncratic_move": true,
+        "market_move": false,
+        "contrib_1d_bps": -18.75,
+        "price_at_writing": 172.0,
+        "target_base": 198.0,
+        "target_bull": 224.0,
+        "target_bear": 143.0,
+        "sparkline": [
+          {
+            "date": "2026-08-20",
+            "close": 169.04
+          },
+          {
+            "date": "2026-08-21",
+            "close": 171.57
+          },
+          {
+            "date": "2026-08-24",
+            "close": 169.0
+          },
+          {
+            "date": "2026-08-25",
+            "close": 171.54
+          },
+          {
+            "date": "2026-08-26",
+            "close": 168.96
+          },
+          {
+            "date": "2026-08-27",
+            "close": 171.5
+          },
+          {
+            "date": "2026-08-28",
+            "close": 168.93
+          },
+          {
+            "date": "2026-08-31",
+            "close": 171.46
+          },
+          {
+            "date": "2026-09-01",
+            "close": 168.89
+          },
+          {
+            "date": "2026-09-02",
+            "close": 171.42
+          },
+          {
+            "date": "2026-09-03",
+            "close": 168.85
+          },
+          {
+            "date": "2026-09-04",
+            "close": 171.38
+          },
+          {
+            "date": "2026-09-07",
+            "close": 168.81
+          },
+          {
+            "date": "2026-09-08",
+            "close": 171.34
+          },
+          {
+            "date": "2026-09-09",
+            "close": 168.77
+          },
+          {
+            "date": "2026-09-10",
+            "close": 171.3
+          },
+          {
+            "date": "2026-09-11",
+            "close": 168.74
+          },
+          {
+            "date": "2026-09-14",
+            "close": 171.27
+          },
+          {
+            "date": "2026-09-15",
+            "close": 168.7
+          },
+          {
+            "date": "2026-09-16",
+            "close": 171.23
+          },
+          {
+            "date": "2026-09-17",
+            "close": 168.66
+          },
+          {
+            "date": "2026-09-18",
+            "close": 171.19
+          },
+          {
+            "date": "2026-09-21",
+            "close": 168.62
+          },
+          {
+            "date": "2026-09-22",
+            "close": 171.15
+          },
+          {
+            "date": "2026-09-23",
+            "close": 168.58
+          },
+          {
+            "date": "2026-09-24",
+            "close": 171.11
+          },
+          {
+            "date": "2026-09-25",
+            "close": 168.55
+          },
+          {
+            "date": "2026-09-28",
+            "close": 171.07
+          },
+          {
+            "date": "2026-09-29",
+            "close": 168.51
+          },
+          {
+            "date": "2026-09-30",
+            "close": 171.04
+          },
+          {
+            "date": "2026-10-01",
+            "close": 168.47
+          },
+          {
+            "date": "2026-10-02",
+            "close": 171.0
+          },
+          {
+            "date": "2026-10-05",
+            "close": 168.43
+          },
+          {
+            "date": "2026-10-06",
+            "close": 170.96
+          },
+          {
+            "date": "2026-10-07",
+            "close": 168.39
+          },
+          {
+            "date": "2026-10-08",
+            "close": 170.92
+          },
+          {
+            "date": "2026-10-09",
+            "close": 168.36
+          },
+          {
+            "date": "2026-10-12",
+            "close": 170.88
+          },
+          {
+            "date": "2026-10-13",
+            "close": 168.32
+          },
+          {
+            "date": "2026-10-14",
+            "close": 170.84
+          },
+          {
+            "date": "2026-10-15",
+            "close": 168.28
+          },
+          {
+            "date": "2026-10-16",
+            "close": 170.8
+          },
+          {
+            "date": "2026-10-19",
+            "close": 168.24
+          },
+          {
+            "date": "2026-10-20",
+            "close": 170.77
+          },
+          {
+            "date": "2026-10-21",
+            "close": 168.2
+          },
+          {
+            "date": "2026-10-22",
+            "close": 170.73
+          },
+          {
+            "date": "2026-10-23",
+            "close": 168.17
+          },
+          {
+            "date": "2026-10-26",
+            "close": 170.69
+          },
+          {
+            "date": "2026-10-27",
+            "close": 168.13
+          },
+          {
+            "date": "2026-10-28",
+            "close": 170.65
+          },
+          {
+            "date": "2026-10-29",
+            "close": 168.09
+          },
+          {
+            "date": "2026-10-30",
+            "close": 170.61
+          },
+          {
+            "date": "2026-11-02",
+            "close": 168.05
+          },
+          {
+            "date": "2026-11-03",
+            "close": 170.57
+          },
+          {
+            "date": "2026-11-04",
+            "close": 168.02
+          },
+          {
+            "date": "2026-11-05",
+            "close": 170.54
+          },
+          {
+            "date": "2026-11-06",
+            "close": 167.98
+          },
+          {
+            "date": "2026-11-09",
+            "close": 170.5
+          },
+          {
+            "date": "2026-11-10",
+            "close": 167.94
+          },
+          {
+            "date": "2026-11-11",
+            "close": 155.34
+          }
+        ]
+      },
+      "observations": [
+        {
+          "kind": "price",
+          "text": "-7.5% 1D, -7.5% 5D; vs XLI +0.0% 1D; vs sector -7.5% over 5D (stock-specific move, -12.4 sd vs sector over 1D)",
+          "refs": [
+            "obs:ret_1d",
+            "obs:ret_5d",
+            "obs:rel_sector_1d",
+            "obs:rel_sector_5d",
+            "obs:z_rel_sector_1d"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Operating review (Oct 27, 2026) 16 days ago; review due",
+          "refs": [
+            "WCN-CAT1"
+          ]
+        },
+        {
+          "kind": "catalyst",
+          "text": "Contract review (Nov 6, 2026) 6 days ago; review due",
+          "refs": [
+            "WCN-CAT2"
+          ]
+        },
+        {
+          "kind": "news",
+          "text": "0 relevant news items in the last 7 days",
+          "refs": []
+        }
+      ],
+      "interpretation": {
+        "what_changed": [
+          {
+            "text": "WCN fell 7.5% in one day, a stock-specific move versus sector/market rather than a market move.",
+            "refs": [
+              "obs:ret_1d",
+              "obs:rel_sector_1d",
+              "obs:z_rel_sector_1d"
+            ]
+          },
+          {
+            "text": "There were 0 relevant news items in the last 7 days, so the cause of the move is unidentified from supplied evidence.",
+            "refs": [
+              "obs:news_count"
+            ]
+          },
+          {
+            "text": "Operating review is 16 days past its Oct. 27 date and review is due against the original hours-per-stop expectation.",
+            "refs": [
+              "WCN-CAT1"
+            ]
+          },
+          {
+            "text": "Contract review is 6 days past its Nov. 6 date and review is due against the disposal-capacity expectation.",
+            "refs": [
+              "WCN-CAT2"
+            ]
+          }
+        ],
+        "price_read": {
+          "classification": "inconsistent",
+          "scope": "stock_specific",
+          "text": "For a long position, the -7.5% 1D return is adverse, and observations classify it as stock-specific rather than market-driven; with no relevant news supplied, the cause is unidentified.",
+          "refs": [
+            "obs:ret_1d",
+            "obs:pos_ret_1d",
+            "obs:idiosyncratic_move",
+            "obs:market_move",
+            "obs:news_count"
+          ]
+        },
+        "gap": {
+          "present": true,
+          "observation": "The stock had a stock-specific -7.5% 1D move against the long position with no relevant news supplied to explain it.",
+          "would_have_to_be_true": [
+            "The market may be pricing deterioration in hours per stop on newly awarded routes.",
+            "The market may be pricing disposal-cost pressure relative to contract escalators.",
+            "The market may be pricing collection margin approaching or falling below the 22% thesis threshold."
+          ],
+          "thesis_coverage": "partial",
+          "element_ids": [
+            "WCN-DRV1",
+            "WCN-DRV2",
+            "WCN-INV1",
+            "WCN-INV2",
+            "WCN-CAT1",
+            "WCN-CAT2"
+          ]
+        },
+        "takeaway": "The thesis is not disproved by one day of price action, but the adverse move is stock-specific and unexplained by the supplied news set. The overdue operating and contract reviews are the immediate evidence gaps because they directly test route-density and disposal-capacity assumptions.",
+        "next_question": "What did the Oct. 27 operating review show for hours per stop before versus after the route award, and did any new municipal stops require an extra shift?"
+      },
+      "assumptions": [
+        {
+          "element_id": "WCN-INV1",
+          "kind": "invalidation",
+          "text": "Quarterly collection margin falls below 22%.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "metric_threshold",
+          "check": "unverified",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "WCN-INV2",
+          "kind": "invalidation",
+          "text": "Disposal fees rise faster than contract escalators.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "WCN-INV3",
+          "kind": "invalidation",
+          "text": "New municipal stops require an extra shift.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "WCN-INV4",
+          "kind": "invalidation",
+          "text": "Customer losses offset collection price increases.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "WCN-INV5",
+          "kind": "invalidation",
+          "text": "A transfer station permit is denied.",
+          "edited": true,
+          "origin": "source",
+          "check_kind": "qualitative",
+          "check": "not_evaluated",
+          "observed": null,
+          "basis": "none",
+          "refs": []
+        },
+        {
+          "element_id": "WCN-RISK",
+          "kind": "risk_control",
+          "text": "Risk control: Review below $142.",
+          "edited": false,
+          "origin": "source",
+          "check_kind": "price_close_below",
+          "check": "ok",
+          "observed": "close $155.34 on 2026-11-11 vs review level $142.00",
+          "basis": "price",
+          "refs": [
+            "obs:WCN-RISK.check",
+            "obs:last_close"
+          ]
+        }
+      ],
+      "evidence": [],
+      "catalysts": [
+        {
+          "element_id": "WCN-CAT1",
+          "event": "Operating review",
+          "date_text": "Oct 27, 2026",
+          "event_date": "2026-10-27",
+          "state": "passed",
+          "days_away": -16,
+          "expectation": "Compare hours per stop before and after the route award.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "Review due: the original expectation was to compare hours per stop before and after the route award, but no supplied news reports the result.",
+            "news_ids": []
+          }
+        },
+        {
+          "element_id": "WCN-CAT2",
+          "event": "Contract review",
+          "date_text": "Nov 6, 2026",
+          "event_date": "2026-11-06",
+          "state": "passed",
+          "days_away": -6,
+          "expectation": "Local disposal capacity limits the cost of a marginal ton.",
+          "edited": false,
+          "review_due": true,
+          "imminent": false,
+          "review": {
+            "outcome": "no_evidence",
+            "text": "Review due: the original expectation was that local disposal capacity limits the cost of a marginal ton, but no supplied news reports the result.",
+            "news_ids": []
+          }
+        },
+        {
+          "element_id": "WCN-CAT3",
+          "event": "Research checkpoint",
+          "date_text": "Dec 1-3, 2026",
+          "event_date": "2026-12-01",
+          "state": "upcoming",
+          "days_away": 19,
+          "expectation": "Compare hours per stop before and after the route award.",
+          "edited": false,
+          "review_due": false,
+          "imminent": false,
+          "review": null
+        },
+        {
+          "element_id": "WCN-CAT4",
+          "event": "Scenario review",
+          "date_text": "Q1 2027",
+          "event_date": null,
+          "state": "undated",
+          "days_away": null,
+          "expectation": "Dense routes can support smaller, more frequent commercial pickups.",
+          "edited": false,
+          "review_due": false,
+          "imminent": false,
+          "review": null
+        }
+      ],
+      "thesis": {
+        "headline": {
+          "element_id": "WCN-HEAD",
+          "label": "headline",
+          "text": "Route density can turn a municipal win into durable cash flow.",
+          "edited": false,
+          "origin": "source"
+        },
+        "summary": [
+          {
+            "element_id": "WCN-SUM1",
+            "label": "paragraph 1",
+            "text": "The long case depends on adding adjacent stops to established routes. Municipal awards matter most when trucks can serve them within an existing shift and disposal network.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "drivers": [
+          {
+            "element_id": "WCN-DRV1",
+            "label": "Route overlap reduces travel time per pickup.",
+            "text": "1. Route overlap reduces travel time per pickup.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "WCN-DRV2",
+            "label": "Local disposal capacity limits the cost of a marginal ton.",
+            "text": "2. Local disposal capacity limits the cost of a marginal ton.",
+            "edited": false,
+            "origin": "source"
+          },
+          {
+            "element_id": "WCN-DRV3",
+            "label": "Dense routes can support smaller, more frequent commercial pickups.",
+            "text": "3. Dense routes can support smaller, more frequent commercial pickups.",
+            "edited": false,
+            "origin": "source"
+          }
+        ],
+        "scenarios": [
+          {
+            "case": "bull",
+            "price": 224.0,
+            "text": "Route overlap reduces travel time per pickup."
+          },
+          {
+            "case": "base",
+            "price": 198.0,
+            "text": "The long case depends on adding adjacent stops to established routes. Municipal awards matter most when trucks can serve them within an existing shift and disposal network."
+          },
+          {
+            "case": "bear",
+            "price": 143.0,
+            "text": "Quarterly collection margin falls below 22%."
+          }
+        ],
+        "price_target": {
+          "element_id": "WCN-PT",
+          "label": "price target",
+          "text": "Illustrative base value $198 assuming the operating case develops.",
+          "edited": false,
+          "origin": "source"
+        },
+        "horizon": "9 months",
+        "date_written": "2026-08-19",
+        "source_file": "WCN.docx",
+        "pm_edit_count": 5
+      },
+      "news_status": "ok",
+      "llm_status": "ok",
+      "guard_notes": [],
+      "data_quality": [],
+      "price_provenance": {
+        "status": "ok",
+        "provider": "Reckoning Machines simulation",
+        "source_url": "urn:reckoning:simulated-prices",
+        "retrieved_at": "2026-11-12T10:00:00Z",
+        "error": null
+      },
+      "news_retrieved_at": "2026-11-12T10:00:00Z",
+      "change": {
+        "drift_change": "no_baseline",
+        "previous_status": null,
+        "drift_streak": 1,
+        "assumption_changes": [],
+        "new_news_ids": [],
+        "catalysts_passed_since_baseline": []
+      }
+    }
+  ],
+  "warnings": [
+    "No previous briefing; changes since yesterday unavailable"
+  ]
+}

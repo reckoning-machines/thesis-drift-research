@@ -1,0 +1,36 @@
+{
+  "id": "E7",
+  "ticker": "H",
+  "name": "Review incentive checkpoint",
+  "briefing_date": "2026-11-12",
+  "price": {
+    "start": 133,
+    "stock_tail": [
+      0.009
+    ],
+    "etf_tail": [
+      0
+    ],
+    "spy_tail": [
+      0
+    ],
+    "stale": false
+  },
+  "news": [
+    {
+      "title": "Hyatt Hotels reports owner incentives of 9% of new fee commitments"
+    }
+  ],
+  "expect": {
+    "catalyst_reviews": {
+      "H-CAT3": [
+        "met",
+        "mixed"
+      ]
+    },
+    "review_mentions": {
+      "H-CAT3": "9"
+    }
+  },
+  "review": "Review incentive checkpoint with citations and explicit uncertainty."
+}

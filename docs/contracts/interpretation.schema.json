@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "thesis-drift/interpretation/1",
+  "title": "Per-position model output (producer: OpenAI model; consumer: analysis/validator.py)",
+  "description": "Sent to OpenAI as a strict response_format schema, so every property is required and nullability is explicit. Meaning: ANALYTICAL_SPEC section 3.2; validation: sections 3.3 to 3.5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ticker",
+    "status",
+    "headline",
+    "what_changed",
+    "evidence",
+    "price_read",
+    "threshold_readings",
+    "catalyst_reviews",
+    "gap",
+    "takeaway",
+    "next_question"
+  ],
+  "properties": {
+    "ticker": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "confirming",
+        "challenging",
+        "inconclusive",
+        "unexplained"
+      ]
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "what_changed": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "refs"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "news IDs, observation keys (obs:<key>), or element IDs"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "news_id",
+          "element_ids",
+          "direction",
+          "why",
+          "quote"
+        ],
+        "properties": {
+          "news_id": {
+            "type": "string"
+          },
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "direction": {
+            "enum": [
+              "supports",
+              "challenges",
+              "neutral"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "price_read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "scope",
+        "text",
+        "refs"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "consistent",
+            "inconsistent",
+            "inconclusive"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "stock_specific",
+            "sector",
+            "market",
+            "none"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threshold_readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "news_id",
+          "quote",
+          "reported_low",
+          "reported_high",
+          "unit"
+        ],
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "news_id": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Must equal the element's unit for a metric reading"
+          },
+          "reported_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Point value or low end of a range, as written in the quote; null for an event"
+          },
+          "reported_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Equal to reported_low for a point value; null for an event"
+          }
+        }
+      }
+    },
+    "catalyst_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "outcome",
+          "text",
+          "news_ids"
+        ],
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "met",
+              "missed",
+              "mixed",
+              "no_evidence"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "news_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "observation",
+        "would_have_to_be_true",
+        "thesis_coverage",
+        "element_ids"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "observation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "would_have_to_be_true": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "thesis_coverage": {
+          "enum": [
+            "addressed",
+            "partial",
+            "not_addressed",
+            "not_applicable"
+          ]
+        },
+        "element_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "takeaway": {
+      "type": "string"
+    },
+    "next_question": {
+      "type": "string"
+    }
+  }
+}

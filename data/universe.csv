@@ -1,0 +1,4 @@
+ticker,sector_etf,aliases,ambiguous_ticker,rationale
+UNP,XLI,Union Pacific,false,Sector comparison for the hypothetical position
+H,XLY,Hyatt Hotels,true,Sector comparison for the hypothetical position
+WCN,XLI,Waste Connections,false,Sector comparison for the hypothetical position

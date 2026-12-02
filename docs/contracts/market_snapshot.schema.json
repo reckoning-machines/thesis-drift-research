@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "thesis-drift/market_snapshot/1",
+  "title": "Market snapshot (producer: Codex market.py + news.py, assembled by pipeline.py; consumer: Claude analysis)",
+  "description": "Raw daily bars and relevant news with provenance. No derived returns: those are computed only in analysis/observations.py. Meaning: ARCHITECTURE section 4, ANALYTICAL_SPEC section 2.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "briefing_date",
+    "expected_session_date",
+    "observed_session_date",
+    "generated_at",
+    "prices",
+    "news"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "briefing_date": {
+      "type": "string",
+      "format": "date",
+      "description": "America/New_York date of the run"
+    },
+    "expected_session_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Latest weekday before briefing_date that is not an NYSE full-day holiday, from the explicit holiday table"
+    },
+    "observed_session_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Latest bar date among series with status ok or partial; null when no prices loaded"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prices": {
+      "type": "object",
+      "description": "Keyed by symbol: every position ticker, SPY, and every distinct sector_etf in data/universe.csv. Every symbol is present, failed or not.",
+      "additionalProperties": {
+        "$ref": "#/$defs/price_series"
+      }
+    },
+    "news": {
+      "type": "object",
+      "description": "Keyed by position ticker; every position ticker is present",
+      "additionalProperties": {
+        "$ref": "#/$defs/news_feed"
+      }
+    }
+  },
+  "$defs": {
+    "price_series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "symbol",
+        "status",
+        "provider",
+        "source_url",
+        "retrieved_at",
+        "currency",
+        "bars",
+        "splits",
+        "error"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ],
+          "description": "partial: bars returned but fewer than 61 or missing the expected session"
+        },
+        "provider": {
+          "type": "string",
+          "description": "e.g. yahoo_chart_v8"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provider currency code; a non-USD series is status failed with empty bars"
+        },
+        "bars": {
+          "type": "array",
+          "description": "Ascending by date, completed regular sessions only (never meta.regularMarketPrice or an in-progress bar), about 1 year; empty when failed",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "close"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "close": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Split-adjusted close, not dividend-adjusted"
+              },
+              "volume": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "splits": {
+          "type": "array",
+          "description": "Split events reported by the provider within the bar window; empty if none",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "ratio"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "ratio": {
+                "type": "string",
+                "description": "e.g. 10:1"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "news_feed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ticker",
+        "status",
+        "provider",
+        "query",
+        "retrieved_at",
+        "fetched_count",
+        "dropped_irrelevant",
+        "items",
+        "error"
+      ],
+      "properties": {
+        "ticker": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "description": "e.g. google_news_rss"
+        },
+        "query": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fetched_count": {
+          "type": "integer",
+          "description": "Items returned by the feed before filtering"
+        },
+        "dropped_irrelevant": {
+          "type": "integer",
+          "description": "Items discarded by the relevance rule or the timestamp guard (ARCHITECTURE 4.2)"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "Relevant items only, published within 7 days before generated_at, newest first, deduplicated by dedupe_key",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "ticker",
+              "title",
+              "publisher",
+              "publisher_domain",
+              "url",
+              "url_kind",
+              "published_at",
+              "retrieved_at",
+              "excerpt",
+              "dedupe_key",
+              "relevance"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z.]+-[0-9a-f]{10}$",
+                "description": "TICKER-sha1(dedupe_key)[:10]; stable across runs even when redirect URLs change"
+              },
+              "ticker": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "description": "Headline with any trailing ' - Publisher' suffix removed"
+              },
+              "publisher": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "RSS <source> text"
+              },
+              "publisher_domain": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Host of the RSS <source url>, e.g. reuters.com"
+              },
+              "url": {
+                "type": "string"
+              },
+              "url_kind": {
+                "enum": [
+                  "publisher",
+                  "google_news_redirect"
+                ],
+                "description": "publisher only if the URL is on the publisher's own host; Google News links are not resolved"
+              },
+              "published_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "RSS pubDate converted to ISO 8601; items without a verifiable publication time are excluded"
+              },
+              "retrieved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "excerpt": {
+                "type": "string",
+                "description": "Plain text, HTML stripped; may be empty"
+              },
+              "dedupe_key": {
+                "type": "string",
+                "description": "lowercased title with punctuation and whitespace collapsed, + '|' + publisher_domain"
+              },
+              "relevance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "matched",
+                  "field"
+                ],
+                "properties": {
+                  "matched": {
+                    "type": "string",
+                    "description": "The alias or ticker form that matched"
+                  },
+                  "field": {
+                    "enum": [
+                      "title",
+                      "excerpt"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

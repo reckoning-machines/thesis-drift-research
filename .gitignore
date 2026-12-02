@@ -1,0 +1,8 @@
+token.txt
+cloudflare_token.txt
+.wrangler/
+.venv/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/

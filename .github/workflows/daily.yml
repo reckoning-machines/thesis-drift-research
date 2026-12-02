@@ -1,0 +1,95 @@
+name: Morning briefing
+
+on:
+  schedule:
+    - cron: '30 5 * * 1-5'
+      timezone: America/New_York
+    - cron: '20 6 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Generate and verify a new briefing even if today's briefing is live
+        type: boolean
+        required: false
+        default: false
+      require_full_model:
+        description: Stop before deployment unless all model assessments succeed
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: daily-briefing
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: vars.ENABLE_LIVE_PUBLICATION == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install runtime
+        run: pip install -e .
+      - name: Check live publication
+        id: check
+        run: |
+          if [ "${{ inputs.refresh }}" = 'true' ]; then
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+          elif python -m thesis_drift.pipeline check-live --url "$SITE_URL"; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Generate validated briefing
+        if: steps.check.outputs.current != 'true'
+        run: python -m thesis_drift.pipeline --out build/site
+      - name: Require complete model analysis for production verification
+        if: steps.check.outputs.current != 'true' && inputs.require_full_model == true
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          briefing = json.loads(Path('build/site/data/briefing.json').read_text())
+          failed = [p['ticker'] for p in briefing['positions'] if p['llm_status'] != 'ok']
+          if not briefing['positions'] or failed:
+              raise SystemExit(f'Model coverage incomplete; deployment stopped. Failed: {failed}')
+          print('Model coverage: all positions ok')
+          PY
+      - name: Deploy to Cloudflare Pages
+        if: steps.check.outputs.current != 'true'
+        run: |
+          for attempt in 1 2 3; do
+            if npx --yes wrangler@4 pages deploy build/site --project-name "${{ vars.PAGES_PROJECT }}" --branch main; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 30
+          done
+      - name: Verify live readback
+        if: steps.check.outputs.current != 'true'
+        run: python -m thesis_drift.pipeline verify-live --url "$SITE_URL" --built build/site
+      - name: Record verified briefing
+        if: steps.check.outputs.current != 'true'
+        run: |
+          python -m thesis_drift.pipeline record --built build/site
+          git config user.name 'thesis-drift-bot'
+          git config user.email 'thesis-drift-bot@users.noreply.github.com'
+          git add data/market data/briefings
+          git commit -m "Record verified morning briefing [skip ci]"
+          git push origin HEAD:main
