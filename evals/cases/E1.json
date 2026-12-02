@@ -18,7 +18,10 @@
   },
   "news": [
     {
-      "title": "Union Pacific guides fourth-quarter freight revenue to $8 billion"
+      "title": "Union Pacific cuts terminal dwell at unchanged freight volumes"
+    },
+    {
+      "title": "Union Pacific reports shorter car cycles and lower working capital per carload"
     }
   ],
   "expect": {
